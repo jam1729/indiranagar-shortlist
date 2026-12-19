@@ -6,523 +6,441 @@
 <meta name="robots" content="noindex, nofollow">
 <style>:root{padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}body{margin:0}img{max-width:100%}[hidden]{display:none!important}</style>
 <script>window.SHARED_DB='https://househunt-a74a5-default-rtdb.asia-southeast1.firebasedatabase.app';</script>
-<title>Indiranagar Rental Shortlist</title>
-<meta name="claude:viewport-fit-sides" content="cover">
+<title>Sunny Corners · Indiranagar</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,800&family=Inter:wght@400;500;600&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,700;9..144,900&family=Inter:wght@400;500;600;700&display=swap">
 <style>
-/* Layout: phone-first ranked list; filter panel on top, listing cards with a six-part score bar; to-let red reserved for warnings */
+/* Warm, sunlit look: cream paper, coral + sun accents, teal for "good", red only for warnings */
 :root{
-  --bg:#f5f7f3; --surface:#ffffff; --sunk:#e9eee6; --fg:#1b2420; --muted:#5b6a62; --line:#d5ddd3;
-  --green:#2f6b4f; --green-soft:#dcebe2; --red:#c0362c; --red-soft:#f8e1de; --amber:#a86a00; --amber-soft:#f7ebcf;
-  --s-loc:#2f6b4f; --s-light:#d39a1c; --s-water:#2f74b5; --s-cost:#7a4fa3; --s-qual:#8a948e; --s-trust:#2d9a96; --s-rent:#b5487a;
-  --display:"Bricolage Grotesque","Avenir Next",system-ui,sans-serif;
-  --body:"Inter",-apple-system,"Segoe UI",Roboto,sans-serif;
+  --bg:#fff7ef; --paper:#ffffff; --ink:#2a2238; --muted:#776c82; --line:#f1e3d5; --sunk:#fbeee2;
+  --sun:#ffb547; --sun-soft:#fff0d4; --coral:#ff6b4a; --coral-soft:#ffe4dc; --teal:#0f857f; --teal-soft:#d8f1ee;
+  --lav:#7357c8; --lav-soft:#ece6fb; --red:#c4372d; --red-soft:#fde3df; --shadow:0 1px 2px rgba(60,30,10,.06),0 6px 20px rgba(60,30,10,.06);
+  --display:"Fraunces",Georgia,serif; --body:"Inter",-apple-system,"Segoe UI",Roboto,sans-serif;
 }
-@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){
-  --bg:#121815; --surface:#1a221e; --sunk:#202a25; --fg:#e6ede8; --muted:#9aaba1; --line:#2e3a34;
-  --green:#7cc49f; --green-soft:#1f3329; --red:#ff7a6e; --red-soft:#3a1f1c; --amber:#e5b453; --amber-soft:#3a3020;
-  --s-loc:#6cbf95; --s-light:#e8b64a; --s-water:#6aa7e0; --s-cost:#b18ad8; --s-qual:#9aa59f; --s-trust:#5cc6c1; --s-rent:#e58db4; color-scheme:dark}}
-:root[data-theme="dark"]{
-  --bg:#121815; --surface:#1a221e; --sunk:#202a25; --fg:#e6ede8; --muted:#9aaba1; --line:#2e3a34;
-  --green:#7cc49f; --green-soft:#1f3329; --red:#ff7a6e; --red-soft:#3a1f1c; --amber:#e5b453; --amber-soft:#3a3020;
-  --s-loc:#6cbf95; --s-light:#e8b64a; --s-water:#6aa7e0; --s-cost:#b18ad8; --s-qual:#9aa59f; --s-trust:#5cc6c1; --s-rent:#e58db4; color-scheme:dark}
-
+@media (prefers-color-scheme: dark){:root{
+  --bg:#19141f; --paper:#231c2b; --ink:#f5eff9; --muted:#b4a9bf; --line:#382d44; --sunk:#2b2235;
+  --sun:#ffc266; --sun-soft:#3b2f1f; --coral:#ff8a6e; --coral-soft:#3f2620; --teal:#5fd0c6; --teal-soft:#1b3533;
+  --lav:#b6a2f5; --lav-soft:#2e2647; --red:#ff8378; --red-soft:#3e2120; --shadow:0 1px 2px rgba(0,0,0,.3),0 6px 20px rgba(0,0,0,.25); color-scheme:dark}}
 *{box-sizing:border-box}
-body{background:var(--bg);color:var(--fg);font:15px/1.5 var(--body)}
-.wrap{max-width:860px;margin:0 auto;padding-left:max(16px, env(safe-area-inset-left, 0px));padding-right:max(16px, env(safe-area-inset-right, 0px));padding-block:20px 56px;display:flex;flex-direction:column;gap:24px}
-h1,h2,h3{font-family:var(--display);margin:0;line-height:1.15;text-wrap:balance}
-h1{font-size:2rem;font-weight:800;letter-spacing:-.01em}
-h2{font-size:1.3rem;font-weight:800}
-h3{font-size:1.02rem;font-weight:600}
+body{background:var(--bg);color:var(--ink);font:15px/1.5 var(--body)}
+.wrap{max-width:980px;margin:0 auto;padding:0 max(14px,env(safe-area-inset-left,0px)) 64px;display:flex;flex-direction:column;gap:18px}
+h1,h2,h3{font-family:var(--display);margin:0;line-height:1.1}
 p{margin:0}
-a{color:var(--green)}
+a{color:var(--teal)}
+button{font:inherit}
 .num{font-variant-numeric:tabular-nums}
 .muted{color:var(--muted)}
-.eyebrow{font-size:.72rem;letter-spacing:.09em;text-transform:uppercase;color:var(--muted);font-weight:600}
-.board{align-self:flex-start;border:2px solid var(--red);color:var(--red);font-family:var(--display);font-weight:800;letter-spacing:.14em;padding:2px 10px;font-size:.8rem;border-radius:3px}
-header{display:flex;flex-direction:column;gap:10px}
-.lead{color:var(--muted);max-width:62ch}
 
-.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px}
-.stat{background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:10px 14px}
-.stat b{display:block;font-family:var(--display);font-size:1.5rem;font-weight:800}
-.stat span{font-size:.8rem;color:var(--muted)}
+/* hero */
+.hero{position:relative;overflow:hidden;border-radius:0 0 28px 28px;margin:0 calc(-1*max(14px,env(safe-area-inset-left,0px)));padding:28px 22px 22px;
+  background:radial-gradient(circle at 88% 12%,var(--sun) 0 70px,transparent 71px),radial-gradient(circle at 88% 12%,var(--sun-soft) 0 130px,transparent 131px),linear-gradient(160deg,var(--coral-soft),var(--bg) 70%)}
+.hero h1{font-size:clamp(2rem,6vw,3rem);font-weight:900;letter-spacing:-.02em;max-width:14ch}
+.hero h1 em{font-style:italic;color:var(--coral)}
+.hero p{color:var(--muted);max-width:56ch;margin-top:10px}
+.hero .row{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px;align-items:center}
+.pill{display:inline-flex;align-items:center;gap:6px;background:var(--paper);border:1px solid var(--line);border-radius:999px;padding:5px 12px;font-size:.82rem;box-shadow:var(--shadow)}
+.pill b{font-weight:700}
+.btn{display:inline-flex;align-items:center;gap:6px;border-radius:999px;border:1px solid var(--line);background:var(--paper);color:var(--ink);padding:8px 14px;font-weight:600;font-size:.86rem;cursor:pointer;text-decoration:none}
+.btn:hover{border-color:var(--coral)}
+.btn.hot{background:var(--coral);border-color:var(--coral);color:#fff}
+.btn.hot:hover{filter:brightness(1.05)}
+:focus-visible{outline:3px solid var(--sun);outline-offset:2px}
 
-.panel{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:14px 16px;display:flex;flex-direction:column;gap:14px}
-.ctl{display:flex;flex-direction:column;gap:6px;min-width:0}
-.ctl > label, .ctl > .lbl{font-size:.75rem;font-weight:600;letter-spacing:.06em;text-transform:uppercase;color:var(--muted)}
-.ctlrow{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:14px}
-select,input[type=range]{font:inherit;width:100%}
-select,input[type=text]{background:var(--surface);color:var(--fg);border:1px solid var(--line);border-radius:8px;padding:7px 10px;font:inherit}
-input[type=text]{max-width:260px}
-.who{font-size:.82rem;color:var(--amber);font-weight:500}
-.prem{display:inline-block;vertical-align:2px;margin-left:4px;font-family:var(--body);font-size:.68rem;font-weight:600;letter-spacing:.08em;text-transform:uppercase;padding:2px 8px;border-radius:999px;border:1px solid var(--amber);color:var(--amber);background:var(--amber-soft)}
-input[type=range]{accent-color:var(--green)}
-.chips{display:flex;flex-wrap:wrap;gap:6px}
-.chip{display:inline-flex;align-items:center;gap:6px;font-size:.82rem;padding:5px 11px;border-radius:999px;border:1px solid var(--line);background:var(--surface);color:var(--fg);cursor:pointer;user-select:none}
+/* tabs */
+.tabs{display:flex;gap:6px;background:var(--sunk);padding:5px;border-radius:999px;align-self:flex-start}
+.tabs button{border:0;background:transparent;color:var(--muted);border-radius:999px;padding:9px 16px;font-weight:700;cursor:pointer;display:flex;gap:8px;align-items:center}
+.tabs button .c{font-weight:600;font-size:.78rem;background:var(--paper);border-radius:999px;padding:1px 8px;color:var(--muted)}
+.tabs button[aria-selected=true]{background:var(--paper);color:var(--ink);box-shadow:var(--shadow)}
+.tabs button[aria-selected=true] .c{background:var(--coral);color:#fff}
+
+/* picks */
+.picks h2{font-size:1.35rem}
+.picks .sub{color:var(--muted);font-size:.86rem;margin-top:2px}
+.strip{display:grid;grid-auto-flow:column;grid-auto-columns:minmax(250px,300px);gap:12px;overflow-x:auto;scroll-snap-type:x mandatory;padding:10px 2px 14px}
+.pick{scroll-snap-align:start;background:var(--paper);border:1px solid var(--line);border-radius:18px;overflow:hidden;box-shadow:var(--shadow);display:flex;flex-direction:column;cursor:pointer;text-align:left;padding:0;color:inherit}
+.pick .ph{height:130px;position:relative}
+.pick .body{padding:10px 12px 12px;display:flex;flex-direction:column;gap:6px}
+.pick .price{font-family:var(--display);font-weight:700;font-size:1.15rem}
+.pick .why{font-size:.82rem}
+.pick .why b{color:var(--teal)}
+.pick .cav{font-size:.8rem;color:var(--muted)}
+.pick .cav b{color:var(--coral)}
+.rankbadge{position:absolute;left:10px;top:10px;background:var(--ink);color:var(--bg);font-weight:800;border-radius:999px;width:30px;height:30px;display:grid;place-items:center;font-family:var(--display)}
+
+/* filters */
+.bar{position:sticky;top:0;z-index:5;background:color-mix(in srgb,var(--bg) 92%,transparent);backdrop-filter:blur(8px);padding:10px 0;display:flex;flex-direction:column;gap:8px;border-bottom:1px solid var(--line)}
+.chips{display:flex;gap:6px;overflow-x:auto;padding-bottom:2px;scrollbar-width:none}
+.chips::-webkit-scrollbar{display:none}
+.chip{flex:none;display:inline-flex;align-items:center;gap:6px;font-size:.84rem;padding:6px 12px;border-radius:999px;border:1px solid var(--line);background:var(--paper);color:var(--ink);cursor:pointer;user-select:none;white-space:nowrap}
 .chip input{position:absolute;opacity:0;pointer-events:none}
-.chip:has(input:checked){background:var(--green-soft);border-color:var(--green);color:var(--green)}
-.chip:has(input:focus-visible){outline:2px solid var(--green);outline-offset:2px}
-.seg{display:inline-flex;border:1px solid var(--line);border-radius:999px;overflow:hidden;align-self:flex-start}
-.seg button{font:inherit;font-size:.85rem;border:0;background:var(--surface);color:var(--fg);padding:6px 14px;cursor:pointer}
-.seg button[aria-pressed=true]{background:var(--green);color:var(--surface)}
-button:focus-visible,a:focus-visible,select:focus-visible{outline:2px solid var(--green);outline-offset:2px}
-.resultline{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap}
+.chip:has(input:checked){background:var(--ink);border-color:var(--ink);color:var(--bg)}
+.chip:has(input:focus-visible){outline:3px solid var(--sun)}
+.chip.area:has(input:checked){background:var(--teal-soft);border-color:var(--teal);color:var(--teal)}
+.ctrl{display:flex;gap:10px;flex-wrap:wrap;align-items:center;font-size:.85rem}
+.ctrl select,.ctrl input[type=text]{font:inherit;background:var(--paper);color:var(--ink);border:1px solid var(--line);border-radius:999px;padding:6px 12px}
+.ctrl input[type=range]{accent-color:var(--coral);width:150px}
+details.more{font-size:.85rem}
+details.more summary{cursor:pointer;color:var(--muted);font-weight:600}
+details.more .in{display:flex;gap:12px;flex-wrap:wrap;align-items:center;padding-top:8px}
+.count{font-family:var(--display);font-size:1.25rem;font-weight:700}
 
-.list{display:flex;flex-direction:column;gap:12px}
-.card{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:14px 16px;display:grid;grid-template-columns:64px 1fr;gap:14px;min-width:0}
-.card.top{border-color:var(--green)}
-.rank{display:flex;flex-direction:column;align-items:center;gap:2px}
-.rank .sc{font-family:var(--display);font-weight:800;font-size:1.7rem;line-height:1}
-.rank .of{font-size:.7rem;color:var(--muted)}
-.rank .no{font-size:.72rem;color:var(--muted);margin-top:4px}
-.body{display:flex;flex-direction:column;gap:8px;min-width:0}
-.titlerow{display:flex;justify-content:space-between;gap:10px;align-items:flex-start}
-.title{font-family:var(--display);font-weight:600;font-size:1.08rem}
+/* cards */
+.list{display:flex;flex-direction:column;gap:14px}
+.card{display:grid;grid-template-columns:230px 1fr;background:var(--paper);border:1px solid var(--line);border-radius:20px;overflow:hidden;box-shadow:var(--shadow);transition:transform .15s ease}
+.card:hover{transform:translateY(-1px)}
+.card.flash{animation:flash 1.6s ease}
+@keyframes flash{0%,100%{box-shadow:var(--shadow)}30%{box-shadow:0 0 0 4px var(--sun)}}
+.ph{position:relative;background:var(--sunk);min-height:180px;overflow:hidden}
+.ph img{width:100%;height:100%;object-fit:cover;display:block;position:absolute;inset:0;cursor:zoom-in}
+.ph .cnt{position:absolute;right:8px;bottom:8px;background:rgba(0,0,0,.6);color:#fff;border-radius:999px;padding:2px 9px;font-size:.75rem;font-weight:600;pointer-events:none}
+.ph.none{display:grid;place-items:center;text-align:center;padding:14px;color:var(--muted);font-size:.8rem}
+.ph.none .emo{font-size:2.6rem;display:block;margin-bottom:4px}
+.ph.none.ind{background:linear-gradient(150deg,var(--sun-soft),var(--coral-soft))}
+.ph.none.jbn,.ph.none.dom{background:linear-gradient(150deg,var(--teal-soft),var(--sun-soft))}
+.ph.none.ntp,.ph.none.uls{background:linear-gradient(150deg,var(--lav-soft),var(--teal-soft))}
+.ph.none.other{background:linear-gradient(150deg,var(--sunk),var(--lav-soft))}
+.ribbon{position:absolute;left:0;top:12px;background:var(--lav);color:#fff;font-weight:800;font-size:.72rem;letter-spacing:.06em;text-transform:uppercase;padding:4px 12px 4px 10px;border-radius:0 999px 999px 0}
+.ribbon.new{top:auto;bottom:12px;background:var(--coral)}
+.cbody{padding:14px 16px;display:flex;flex-direction:column;gap:8px;min-width:0}
+.top{display:flex;gap:12px;align-items:flex-start;justify-content:space-between}
+.price{font-family:var(--display);font-weight:900;font-size:1.5rem;letter-spacing:-.01em}
+.price small{font-family:var(--body);font-size:.8rem;font-weight:500;color:var(--muted);letter-spacing:0}
 .where{font-size:.88rem;color:var(--muted);overflow-wrap:anywhere}
-.bar{display:flex;height:8px;border-radius:999px;overflow:hidden;background:var(--sunk)}
-.bar i{display:block;height:100%}
-.facts{display:flex;flex-wrap:wrap;gap:4px 14px;font-size:.86rem}
+.where b{color:var(--ink);font-weight:600}
+.ring{flex:none;position:relative;width:56px;height:56px}
+.ring svg{transform:rotate(-90deg)}
+.ring span{position:absolute;inset:0;display:grid;place-items:center;font-family:var(--display);font-weight:800;font-size:1.05rem}
+.meters{display:flex;flex-wrap:wrap;gap:6px 14px;align-items:center;font-size:.82rem}
+.sunm{letter-spacing:1px;font-size:.95rem}
+.sunm .off{opacity:.22;filter:grayscale(1)}
+.reach{display:inline-flex;align-items:center;gap:5px;border-radius:999px;padding:2px 10px;font-weight:600;font-size:.78rem}
+.reach.high{background:var(--teal-soft);color:var(--teal)}
+.reach.medium{background:var(--sun-soft);color:#9a5b00}
+@media (prefers-color-scheme: dark){.reach.medium{color:var(--sun)}}
+.reach.low{background:var(--red-soft);color:var(--red)}
+.facts{display:flex;flex-wrap:wrap;gap:4px 12px;font-size:.84rem}
 .facts span{white-space:nowrap}
-.facts b{font-weight:600}
-.flags{display:flex;flex-wrap:wrap;gap:6px}
-.flag{font-size:.75rem;padding:2px 8px;border-radius:999px;background:var(--amber-soft);color:var(--amber);font-weight:500}
-.flag.bad{background:var(--red-soft);color:var(--red)}
-.flag.ok{background:var(--green-soft);color:var(--green)}
-.links{display:flex;flex-wrap:wrap;gap:8px;align-items:center;font-size:.86rem}
-.btn{display:inline-flex;align-items:center;gap:6px;text-decoration:none;font-weight:500;font-size:.85rem;padding:6px 12px;border-radius:999px;border:1px solid var(--line);background:var(--surface);color:var(--fg);cursor:pointer;font-family:inherit}
-.btn.primary{background:var(--green);border-color:var(--green);color:var(--surface)}
-.stars{display:inline-flex;border:1px solid var(--line);border-radius:999px;overflow:hidden;flex:none;align-self:flex-start}
-.stars button{font:inherit;font-size:1.05rem;line-height:1;border:0;background:var(--surface);color:var(--muted);padding:6px 7px;cursor:pointer}
-.stars button.on{color:var(--amber);background:var(--amber-soft)}
-.stars button:focus-visible{outline:2px solid var(--green);outline-offset:-2px}
-.more{align-self:center}
+.tags{display:flex;flex-wrap:wrap;gap:5px}
+.tag{font-size:.74rem;padding:2px 9px;border-radius:999px;background:var(--sunk);color:var(--muted);font-weight:500}
+.tag.ok{background:var(--teal-soft);color:var(--teal)}
+.tag.bad{background:var(--red-soft);color:var(--red)}
+.desc{font-size:.86rem;white-space:pre-line;overflow-wrap:anywhere;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden;color:var(--ink)}
+.desc.open{display:block}
+.more-t{align-self:flex-start;background:none;border:0;color:var(--teal);padding:0;cursor:pointer;font-weight:600;font-size:.8rem}
+.acts{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-top:2px}
+.when{font-size:.78rem;color:var(--muted)}
+.stars{display:inline-flex;border:1px solid var(--line);border-radius:999px;overflow:hidden;margin-left:auto}
+.stars button{border:0;background:var(--paper);color:var(--muted);padding:6px 8px;cursor:pointer;font-size:1rem;line-height:1}
+.stars button.on{color:#e89a00;background:var(--sun-soft)}
+.who{font-size:.8rem;color:#b06d00;font-weight:600}
+@media (prefers-color-scheme: dark){.who{color:var(--sun)}}
+.bar6{display:flex;height:6px;border-radius:999px;overflow:hidden;background:var(--sunk)}
+.bar6 i{display:block;height:100%}
+.empty{padding:30px;text-align:center;color:var(--muted);background:var(--paper);border:2px dashed var(--line);border-radius:20px}
+.foot{font-size:.82rem;color:var(--muted);display:flex;flex-direction:column;gap:8px;border-top:1px solid var(--line);padding-top:16px}
+details.how{background:var(--paper);border:1px solid var(--line);border-radius:16px;padding:12px 16px}
+details.how summary{cursor:pointer;font-family:var(--display);font-weight:700;font-size:1.05rem}
+details.how table{border-collapse:collapse;width:100%;font-size:.85rem;margin-top:10px}
+details.how td{padding:6px 8px;border-top:1px solid var(--line);vertical-align:top}
+details.how td:nth-child(2){white-space:nowrap;font-weight:700}
 
-.tabs{display:flex;gap:8px;flex-wrap:wrap;border-bottom:1px solid var(--line);padding-bottom:0}
-.tabs button{font:inherit;font-family:var(--display);font-weight:600;font-size:1rem;background:none;border:0;border-bottom:3px solid transparent;color:var(--muted);padding:8px 4px 10px;margin-right:12px;cursor:pointer;display:flex;flex-direction:column;align-items:flex-start;gap:1px;text-align:left}
-.tabs button span{font-family:var(--body);font-weight:500;font-size:.75rem;color:var(--muted)}
-.tabs button[aria-selected=true]{color:var(--fg);border-bottom-color:var(--red)}
-.tabs button:focus-visible{outline:2px solid var(--green);outline-offset:2px}
-.legend{display:flex;flex-wrap:wrap;gap:6px 14px;font-size:.8rem;color:var(--muted)}
-.legend i{display:inline-block;width:10px;height:10px;border-radius:2px;margin-right:5px;vertical-align:-1px}
+/* lightbox */
+.lb{position:fixed;inset:0;background:rgba(10,6,14,.88);z-index:50;display:none;align-items:center;justify-content:center}
+.lb.on{display:flex}
+.lb img{max-width:92vw;max-height:82vh;border-radius:12px}
+.lb button{position:absolute;background:rgba(255,255,255,.15);color:#fff;border:0;border-radius:999px;width:46px;height:46px;font-size:1.4rem;cursor:pointer}
+.lb .x{top:16px;right:16px}.lb .p{left:12px}.lb .n{right:12px}
+.lb .cap{position:absolute;bottom:18px;color:#fff;font-size:.85rem}
+.toast{position:fixed;left:50%;bottom:20px;transform:translateX(-50%);background:var(--ink);color:var(--bg);padding:8px 16px;border-radius:999px;font-size:.85rem;opacity:0;transition:opacity .3s;pointer-events:none;z-index:60}
+.toast.on{opacity:1}
 
-.tablebox{overflow-x:auto;border:1px solid var(--line);border-radius:10px;background:var(--surface)}
-table{border-collapse:collapse;width:100%;min-width:520px;font-size:.86rem}
-th,td{text-align:left;padding:8px 12px;border-bottom:1px solid var(--line);vertical-align:top}
-th{font-size:.75rem;text-transform:uppercase;letter-spacing:.05em;color:var(--muted);background:var(--sunk);font-weight:600}
-tr:last-child td{border-bottom:0}
-.note{font-size:.85rem;color:var(--muted)}
-.empty{padding:24px;text-align:center;color:var(--muted);background:var(--surface);border:1px dashed var(--line);border-radius:12px}
-footer{font-size:.8rem;color:var(--muted);border-top:1px solid var(--line);padding-top:16px;display:flex;flex-direction:column;gap:6px}
-
-@media (max-width:480px){
-  h1{font-size:1.7rem}
-  .card{grid-template-columns:1fr;gap:10px}
-  .rank{flex-direction:row;align-items:baseline;gap:6px}
-  .rank .no{margin:0 0 0 auto}
+@media (max-width:640px){
+  .card{grid-template-columns:1fr}
+  .ph{min-height:200px}
+  .stars{margin-left:0}
 }
+@media (prefers-reduced-motion: reduce){.card,.card.flash{animation:none;transition:none}}
 </style>
 
 </head>
 <body>
 <div class="wrap">
-  <header>
-    <span class="board">TO LET</span>
-    <h1>Indiranagar Rental Shortlist</h1>
-    <p class="lead" id="lead">Every 1BHK and 2BHK up to ₹32k all-in listed on NoBroker, 99acres, Housing.com and MagicBricks around Indiranagar, JB Nagar, New Thippasandra, Kodihalli and Domlur on 20–21 Nov 2026. Homes between ₹30k and ₹32k are marked Premier. Each is ranked against your priorities: safety and walkability first, then light and air, then water.</p>
+  <header class="hero">
+    <h1>Find your <em>sunny</em> corner in Indiranagar</h1>
+    <p id="lead">Rooms with women flatmates and whole homes in and around Indiranagar and Jeevan Bhima Nagar, ranked on how fresh the post is, sunlight and air, and how good and safe the area is. Duplexes get bonus points.</p>
+    <div class="row" id="heroStats"></div>
   </header>
 
-  <nav class="tabs" role="tablist" aria-label="Lists">
-    <button type="button" role="tab" id="tab-all" data-tab="all" aria-selected="true">All homes<span>1/2BHK up to ₹32k, ranked on value</span></button>
-    <button type="button" role="tab" id="tab-stay" data-tab="stay" aria-selected="false">Furnished stays<span>Good homes up to ₹36k, best first</span></button>
+  <nav class="tabs" role="tablist" aria-label="What to browse">
+    <button role="tab" id="tab-rooms" data-tab="rooms" aria-selected="true">🛏️ Rooms <span class="c" id="c-rooms">0</span></button>
+    <button role="tab" id="tab-homes" data-tab="homes" aria-selected="false">🏠 Homes <span class="c" id="c-homes">0</span></button>
   </nav>
 
-  <div class="stats" id="stats"></div>
-
-  <section class="panel" aria-label="Filters">
-    <div class="ctlrow">
-      <div class="ctl">
-        <label for="who">Who's moving in</label>
-        <select id="who">
-          <option value="all">Show every listing</option>
-          <option value="man">Single man</option>
-          <option value="woman">Single woman</option>
-          <option value="family">Family / couple</option>
-          <option value="company">Company lease</option>
-        </select>
-      </div>
-      <div class="ctl">
-        <label for="cap">Max all-in rent: <span id="capv" class="num"></span></label>
-        <input type="range" id="cap" min="15000" max="32000" step="500" value="32000">
-      </div>
-      <div class="ctl">
-        <label for="view">Show</label>
-        <select id="view">
-          <option value="all">All listings</option>
-          <option value="mine">My shortlist</option>
-          <option value="everyone">Everyone's shortlist</option>
-        </select>
-      </div>
-      <div class="ctl">
-        <label for="sort">Sort by</label>
-        <select id="sort">
-          <option value="prio">Shortlist priority</option>
-          <option value="score">Best match</option>
-          <option value="rent">Cheapest all-in</option>
-          <option value="sqft">Largest</option>
-          <option value="metro">Closest to metro</option>
-          <option value="new">Most recently listed</option>
-        </select>
-      </div>
-    </div>
-    <div class="ctl">
-      <span class="lbl">Size</span>
-      <div class="seg" role="group" aria-label="Size" id="bhk">
-        <button type="button" data-v="0" aria-pressed="true">Any</button>
-        <button type="button" data-v="1" aria-pressed="false">1BHK</button>
-        <button type="button" data-v="2" aria-pressed="false">2BHK</button>
-      </div>
-    </div>
-    <div class="ctl">
-      <span class="lbl">Areas</span>
-      <div class="chips" id="areas"></div>
-    </div>
-    <div class="ctl">
-      <span class="lbl">Hide</span>
-      <div class="chips">
-        <label class="chip"><input type="checkbox" id="noGround" checked>Ground floor</label>
-        <label class="chip"><input type="checkbox" id="noWaterUnknown">Water not stated</label>
-        <label class="chip"><input type="checkbox" id="noPhotos">No photos</label>
-        <label class="chip"><input type="checkbox" id="noBusy">Busy roads</label>
-        <label class="chip"><input type="checkbox" id="noAgent" checked>Broker listings</label>
-        <label class="chip"><input type="checkbox" id="noPremier"><span id="prem-label">Premier (₹30–32k)</span></label>
-        <label class="chip" id="onlyFull-chip" hidden><input type="checkbox" id="onlyFull">Semi-furnished</label>
-      </div>
-    </div>
-    <div class="ctl">
-      <span class="lbl">Stars</span>
-      <span class="note">Tap the stars on a home to shortlist it: ★★★ must see, ★★ good option, ★ backup. Tap the same star again to remove it.</span>
-    </div>
-    <div class="ctl" id="share-ctl">
-      <label for="myname">Your name, for stars</label>
-      <input type="text" id="myname" maxlength="24" placeholder="e.g. Asha" autocomplete="given-name">
-      <span class="note" id="share-note">Stars are saved only in this browser.</span>
-    </div>
+  <section class="picks" id="picks" hidden>
+    <h2>Today's picks <span aria-hidden="true">✨</span></h2>
+    <p class="sub" id="picksSub">Two agents went through the list: one picked favourites, the other pushed back.</p>
+    <div class="strip" id="strip"></div>
   </section>
 
-  <section style="display:flex;flex-direction:column;gap:12px">
-    <div class="resultline">
-      <h2 id="count">Listings</h2>
-      <div class="legend" id="legend" aria-label="Score parts">
-        <span><i style="background:var(--s-loc)"></i>Area + walk 30</span>
-        <span><i style="background:var(--s-light)"></i>Light + air 25</span>
-        <span><i style="background:var(--s-water)"></i>Water 15</span>
-        <span><i style="background:var(--s-cost)"></i>Value 15</span>
-        <span><i style="background:var(--s-qual)"></i>Building 5</span>
-        <span><i style="background:var(--s-trust)"></i>Terms + listing 10</span>
+  <section class="bar" aria-label="Filters">
+    <div class="chips" id="quick"></div>
+    <div class="chips" id="areas"></div>
+    <div class="ctrl">
+      <span class="count" id="count">…</span>
+      <label>Sort <select id="sort">
+        <option value="score">Best match</option>
+        <option value="new">Newest first</option>
+        <option value="light">Sunniest</option>
+        <option value="rent">Cheapest</option>
+        <option value="prio">My stars first</option>
+      </select></label>
+      <button class="btn hot" id="surprise" type="button">🎲 Surprise me</button>
+    </div>
+    <details class="more">
+      <summary>More filters &amp; shared stars</summary>
+      <div class="in">
+        <label>Max rent <input type="range" id="cap" min="8000" max="60000" step="1000"> <b id="capv" class="num"></b></label>
+        <label id="genderWrap">Who they want <select id="gender"><option value="female">Women only</option><option value="all">Also "any gender" / not stated</option></select></label>
+        <label>Show <select id="view"><option value="all">All listings</option><option value="mine">My stars</option><option value="everyone">Everyone's stars</option></select></label>
+        <label id="nameWrap">Your name for stars <input type="text" id="myname" maxlength="24" placeholder="e.g. Asha"></label>
+        <span class="muted" id="shareNote">Stars are saved in this browser.</span>
       </div>
-    </div>
-    <div class="list" id="list"><div class="empty">Loading listings…</div></div>
-    <button type="button" class="btn more" id="more" hidden>Show 25 more</button>
+    </details>
   </section>
 
-  <section id="others-sec" style="display:flex;flex-direction:column;gap:12px" hidden>
-    <div>
-      <p class="eyebrow">Left out of the ranking</p>
-      <h2>Treat with caution</h2>
-    </div>
-    <p class="note" id="others-note">These MagicBricks and Telegram listings showed warning signs: a price far below the going rate, text that contradicts itself, one flat posted several times, or a single room passed off as a 1BHK. Never pay a token or "visit fee" before you've seen the flat and checked the owner's property tax receipt.</p>
-    <div class="list" id="others"></div>
-  </section>
+  <div class="list" id="list"><div class="empty">Loading…</div></div>
+  <button class="btn" id="moreBtn" type="button" hidden style="align-self:center">Show more</button>
 
-  <section style="display:flex;flex-direction:column;gap:12px">
-    <div>
-      <p class="eyebrow">How the score works</p>
-      <h2>100 points, weighted to your priorities</h2>
-    </div>
-    <div class="tablebox" id="score-all">
-      <table>
-        <thead><tr><th>Part</th><th>Max</th><th>What earns points</th></tr></thead>
-        <tbody>
-          <tr><td>Area + walk</td><td class="num">30</td><td>Locality: Indiranagar 24, JB Nagar 23, HAL 3rd Stage and Kodihalli 22, New Thippasandra 21, Domlur 17, Jogupalya 14. Minus 6 on 100 Ft Rd, 12th Main or Double Road, minus 2 on other main roads, minus 3 in denser older lanes (the -palya pockets, Lakshmipuram, Eshwara Layout). Plus up to 6 for walking distance to Indiranagar or Swami Vivekananda Rd metro.</td></tr>
-          <tr><td>Light + air</td><td class="num">25</td><td>Floor: ground 0, first 10, second or higher 15. Facing east, north-east or north 6, other directions 3, not stated 2. A balcony adds 4.</td></tr>
-          <tr><td>Water</td><td class="num">15</td><td>Cauvery and borewell 15, Cauvery only 12, borewell only 5, not stated 6.</td></tr>
-          <tr><td>Value</td><td class="num">15</td><td>All-in rent up to ₹25k 11, up to ₹27.5k 8, up to ₹30k 5, Premier (₹30–32k) 3. Plus 2 for a 2BHK, plus 2 if it's roomy (1BHK 550+ sq ft, 2BHK 850+).</td></tr>
-          <tr><td>Building</td><td class="num">5</td><td>Newer building (5 years or less 3, 10 years or less 2), semi- or fully furnished 1, parking 1.</td></tr>
-          <tr><td>Terms + listing</td><td class="num">10</td><td>Deposit of 3 months or less 4, up to 4 months 3, up to 6 months 1. Six or more photos 3, NoBroker-verified 1, listed in the last 14 days 2.</td></tr>
-        </tbody>
-      </table>
-    </div>
-    <div class="tablebox" id="score-stay" hidden>
-      <table>
-        <thead><tr><th>Part</th><th>Max</th><th>What earns points</th></tr></thead>
-        <tbody>
-          <tr><td>Area + walk</td><td class="num">35</td><td>Locality: Indiranagar 26, JB Nagar 24, Kodihalli 23, HAL 3rd Stage and New Thippasandra 22, Rustam Bagh 21, Domlur 18, Jogupalya 14. Minus 8 on 100 Ft Rd, 12th Main or Double Road, minus 3 on other main roads, minus 4 in denser older lanes. Plus up to 9 for walking distance to Indiranagar or Swami Vivekananda Rd metro.</td></tr>
-          <tr><td>Light + air</td><td class="num">20</td><td>First floor 8, second or higher 12, not stated 5. Facing east, north or north-east 5, other 3. A balcony 3. "Natural light" or "cross ventilation" noted by the lister adds 1 each.</td></tr>
-          <tr><td>Furnishing</td><td class="num">15</td><td>Fully furnished 15, semi-furnished 7. Unfurnished homes aren't in this list.</td></tr>
-          <tr><td>Water</td><td class="num">10</td><td>Cauvery and borewell 10, Cauvery only 8, borewell only 3, not stated 4.</td></tr>
-          <tr><td>Building</td><td class="num">10</td><td>Newer building up to 4, lift 2, security or gated 2, power backup 2.</td></tr>
-          <tr><td>Terms</td><td class="num">5</td><td>Owner listing 3 (no brokerage, which hurts most on a short stay). Deposit of 3 months or less 2, up to 4 months 1.</td></tr>
-          <tr><td>Rent</td><td class="num">5</td><td>Up to ₹25k 5, ₹28k 4, ₹31k 3, ₹34k 2, ₹36k 1. Rent counts least here; equal scores are ordered cheapest first.</td></tr>
-        </tbody>
-      </table>
-    </div>
-    <p class="note">The score is a way to sort, not a verdict. Owners often leave floor, facing and water blank, so a missing field scores low and a strong flat can rank lower than it deserves. Locality names come from NoBroker and are rough: a listing tagged Kodihalli can sit on 100 Ft Rd. Check the map pin before you call.</p>
-  </section>
+  <details class="how" id="how">
+    <summary>How the score works</summary>
+    <div id="howBody"></div>
+  </details>
 
-  <footer>
-    <p id="foot-stay" hidden>Furnished stays: pulled on 21 Nov 2026 from NoBroker and Housing.com (fresh), 99acres (pages 1–5 fresh, the rest from 20 Nov up to ₹32k, as 99acres asked for a CAPTCHA) and MagicBricks (up to ₹30k only). Ground-floor and unfurnished homes are left out. For a stay of a few months, ask every owner about the lock-in period and notice before you visit; many want 11 months.</p>
-    <p id="foot">Snapshot taken 20 Nov 2026 from the public search pages of NoBroker, Housing.com and MagicBricks, with no login. On Housing.com, 95 of the 97 listings in budget are from brokers, and many share a rough area pin, so where the location is approximate the area score uses a middle value. MagicBricks listings have no pin at all. On 99acres, broker posts with no posting date, ones over a year old, or ones pinned far from their stated area are moved to the caution list. The same flat can show up on more than one site. Listings change daily, so make sure one is still live before you spend a NoBroker contact on it.</p>
+  <footer class="foot">
+    <p id="foot"></p>
+    <p>Never pay a token or "booking amount" before you've visited and met the flatmates or owner. Phone numbers in posts are hidden here: open the post to contact them.</p>
   </footer>
 </div>
 
+<div class="lb" id="lb" role="dialog" aria-modal="true" aria-label="Photos">
+  <img id="lbImg" alt="">
+  <button class="x" id="lbX" aria-label="Close">✕</button>
+  <button class="p" id="lbP" aria-label="Previous photo">‹</button>
+  <button class="n" id="lbN" aria-label="Next photo">›</button>
+  <span class="cap" id="lbCap"></span>
+</div>
+<div class="toast" id="toast" role="status"></div>
+
 <script>
 (function(){
-  var FURN={S:'Semi-furnished',F:'Furnished',U:'Unfurnished'};
-  var BT={AP:'Apartment block',IH:'Independent house',IF:'Independent floor'};
+  var $=function(id){return document.getElementById(id);};
+  var esc=function(s){return String(s==null?'':s).replace(/[&<>"]/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c];});};
+  var rupee=function(n){return '₹'+Number(n).toLocaleString('en-IN');};
+  var kk=function(n){return '₹'+(Math.round(n/100)/10)+'k';};
+  var AREAS=[['ind','Indiranagar','🌳'],['jbn','JB Nagar / HAL 3rd Stage','🏡'],['dom','Domlur / Rustam Bagh','🛫'],['ntp','New Thippasandra / CV Raman Nagar','🚇'],['uls','Ulsoor / Murugeshpalya','🏞️'],['other','Further out','🧭']];
+  var AREA_EMO={}; AREAS.forEach(function(a){AREA_EMO[a[0]]=a[2];});
   var WATER={CORP_BORE:'Cauvery + borewell',CORPORATION:'Cauvery',BOREWELL:'Borewell only'};
-  var TEN={ANYONE:'Anyone',BACHELOR:'Bachelors',BACHELOR_MALE:'Men only',BACHELOR_FEMALE:'Women only',FAMILY:'Family only',COMPANY:'Company lease'};
-  var FACE={N:'North',E:'East',S:'South',W:'West',NE:'North-east',NW:'North-west',SE:'South-east',SW:'South-west'};
-  var AREAS=[['ind','Indiranagar'],['jbn','JB Nagar'],['ntp','New Thippasandra / HAL 3rd'],['kod','Kodihalli'],['dom','Domlur side'],['ulo','Jogupalya / Ulsoor']];
-  function areaOf(loc){loc=(loc||'').toLowerCase();
-    if(/indira/.test(loc))return 'ind'; if(/jeevan|jb nagar|bima|bhima/.test(loc))return 'jbn';
-    if(/tippa|thippa|^hal|hal 3/.test(loc))return 'ntp'; if(/kodihalli/.test(loc))return 'kod';
-    if(/domlur|rustam/.test(loc))return 'dom'; if(/jogupalya|ulsoor|halasuru/.test(loc))return 'ulo'; return 'ntp';}
-  var OK={all:null,man:['ANYONE','BACHELOR','BACHELOR_MALE'],woman:['ANYONE','BACHELOR','BACHELOR_FEMALE'],family:['ANYONE','FAMILY'],company:['ANYONE','COMPANY']};
-  var KEY='shortlist-v1', stars={}, prefs={}, me='';
-  try{stars=JSON.parse(localStorage.getItem(KEY+'-stars')||'{}')||{};}catch(e){}
-  var TAB='all', DS={};
-  var PREFKEY={all:'shortlist-v3-prefs',stay:'shortlist-stay-prefs'};
-  var DEF={
-    all:{who:'all',cap:32000,sort:'score',view:'all',bhk:0,areas:null,noGround:true,noWaterUnknown:false,noPhotos:false,noBusy:false,noAgent:true,noPremier:false,onlyFull:false},
-    stay:{who:'all',cap:36000,sort:'score',view:'all',bhk:0,areas:null,noGround:true,noWaterUnknown:false,noPhotos:false,noBusy:false,noAgent:false,noPremier:false,onlyFull:false}};
-  function loadPrefs(){var saved={}; try{saved=JSON.parse(localStorage.getItem(PREFKEY[TAB])||'{}')||{};}catch(e){} prefs={}; Object.keys(DEF[TAB]).forEach(function(k){prefs[k]=saved[k]!=null?saved[k]:DEF[TAB][k];});}
-  loadPrefs();
+  var FURN={F:'Furnished',S:'Semi-furnished',U:''};
+  var PARTS={rooms:[['fresh','var(--coral)','Recency',25],['light','var(--sun)','Light + air',25],['area','var(--teal)','Area + safety',25],['duplex','var(--lav)','Duplex',10],['room','#c77dba','Room',10],['reach','#8a94a0','Likely to reply',5]],
+             homes:[['fresh','var(--coral)','Recency',20],['light','var(--sun)','Light + air',25],['area','var(--teal)','Area + safety',30],['duplex','var(--lav)','Duplex',10],['basics','#c77dba','Water, power, photos, furnishing',10],['value','#8a94a0','Value',5]]};
+  var HOW={rooms:[['Recency','25','Posted in the last 3 days 25, a week 22, two weeks 18, a month 12, two months 6, older 2.'],['Light + air','25','Floor (2nd+ 9, 1st 6, ground 2), top floor 3, east/north facing 4, balcony 3, and the post mentioning sunlight, ventilation or an open view (2 each).'],['Area + safety','25','Indiranagar 17, JB Nagar/HAL 3rd Stage 15, Domlur/Rustam Bagh 13, New Thippasandra/CV Raman Nagar 11, Ulsoor/Murugeshpalya 9. Gated +5 (security only +3), lift +2, right on 100 Ft Rd, Old Airport Rd or Old Madras Rd −2.'],['Duplex','10','Duplex or triplex 10, penthouse 5.'],['Room','10','Private room 5, attached bath 3, furnished 2.'],['Likely to reply','5','NoBroker owners 4; Telegram/Dwello WhatsApp 3; Facebook posts with a phone number 4, "DM me" 2, otherwise 1; +1 if posted in the last 3 days, −1 for anonymous posters.']],
+             homes:[['Recency','20','Listed in the last 3 days 20, a week 17, two weeks 14, a month 9, two months 4.'],['Light + air','25','Same as rooms: floor, top floor, facing, balcony, and light words in the description.'],['Area + safety','30','Area points as for rooms, gated society +6 (security only +3), lift +2, right on 100 Ft Rd, Old Airport Rd or Old Madras Rd −2.'],['Duplex','10','Duplex 10, penthouse 5.'],['Basics','10','Cauvery + borewell 4 (Cauvery 3), power backup 2, 4+ photos 2, furnished 2 (semi 1).'],['Value','5','Owner listing 2, deposit ≤3 months 2 (≤4: 1), ₹25k or less 1.']]};
+  var DEF={rooms:{cap:60000,sort:'score',view:'all',gender:'female',areas:['ind','jbn','dom','ntp'],q:{}},homes:{cap:35000,sort:'score',view:'all',gender:'female',areas:['ind','jbn','dom','ntp'],q:{}}};
+  var QUICK={rooms:[['bright','☀️ Bright & airy'],['new','🆕 Last 7 days'],['reply','💬 Likely to reply'],['veg','🥗 Veg or not stated'],['duplex','🪜 Duplex / penthouse'],['gated','🔒 Gated'],['private','🚪 Private room'],['photos','📷 Has photos']],
+             homes:[['bright','☀️ Bright & airy'],['new','🆕 Last 7 days'],['gated','🔒 Gated'],['furn','🛋️ Furnished'],['bhk1','1BHK'],['bhk2','2BHK'],['duplex','🪜 Duplex / penthouse'],['photos','📷 Has photos'],['upper','⬆️ 1st floor+']]};
+  var D={}, TAB='rooms', prefs={}, shown=20, me='';
+  window.phErr=function(img){ var ph=img.parentNode; ph.classList.add('none'); var c=ph.querySelector('.cnt'); if(c)c.remove(); img.remove(); var d=document.createElement('div'); d.innerHTML='<span class="emo">🖼️</span>Photo didn\'t load.<br>Open the listing to see it.'; ph.insertBefore(d,ph.firstChild); };
   try{me=localStorage.getItem('shortlist-name')||'';}catch(e){}
-  function saveStars(){try{localStorage.setItem(KEY+'-stars',JSON.stringify(stars));}catch(e){}}
-  function savePrefs(){try{localStorage.setItem(PREFKEY[TAB],JSON.stringify(prefs));}catch(e){}}
 
-  // Stars carry a priority: 3 = must see, 2 = good option, 1 = backup.
-  // When the hosted copy sets window.SHARED_DB (a Firebase Realtime Database URL), stars live there as
-  // stars/<listing>/<person> = {n:"Display name", p:1-3}; otherwise they stay in this browser as stars[<listing>] = 1-3.
-  var PRI={3:'Must see',2:'Good option',1:'Backup'};
-  var SHARED=(window.SHARED_DB||'').replace(/\/$/,''), shared={}, sharedSig='';
+  // ---- shared stars (Firebase RTDB at window.SHARED_DB, path /stars) ----
+  var PRI={3:'Must see',2:'Good option',1:'Backup'}, stars={}, shared={}, sharedSig='';
+  try{stars=JSON.parse(localStorage.getItem('ind-rooms-stars')||'{}')||{};}catch(e){}
+  var SHARED=(window.SHARED_DB||'').replace(/\/$/,''), PATH='/stars';
   var fbKey=function(s){return String(s).replace(/[.#$\[\]\/]/g,'_');};
   var myKey=function(){return me.trim().toLowerCase().replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'').slice(0,24);};
   function norm(v){if(v==null)return null; if(typeof v==='string')return {n:v,p:2}; return {n:v.n||'?',p:Math.max(1,Math.min(3,+v.p||2))};}
-  function people(id){
-    if(!SHARED){var p=+stars[id]||0; return p?[{n:'You',p:p,mine:true}]:[];}
-    var o=shared[fbKey(id)]||{};
-    return Object.keys(o).map(function(key){var e=norm(o[key]); if(e)e.mine=(key===myKey()); return e;}).filter(Boolean).sort(function(a,b){return (b.mine-a.mine)||(b.p-a.p);});
-  }
-  function myPri(id){if(!SHARED)return +stars[id]||0; var o=shared[fbKey(id)], e=o&&myKey()?norm(o[myKey()]):null; return e?e.p:0;}
+  function people(id){ if(!SHARED){var p=+stars[id]||0; return p?[{n:'You',p:p,mine:true}]:[];} var o=shared[fbKey(id)]||{}; return Object.keys(o).map(function(k){var e=norm(o[k]); if(e)e.mine=(k===myKey()); return e;}).filter(Boolean).sort(function(a,b){return (b.mine-a.mine)||(b.p-a.p);}); }
+  function myPri(id){ if(!SHARED)return +stars[id]||0; var o=shared[fbKey(id)], e=o&&myKey()?norm(o[myKey()]):null; return e?e.p:0; }
   function sumPri(id){return people(id).reduce(function(s,e){return s+e.p;},0);}
-  function pullShared(){
-    if(!SHARED)return Promise.resolve();
-    return fetch(SHARED+'/stars.json',{cache:'no-store'}).then(function(r){if(!r.ok)throw new Error(r.status);return r.json();}).then(function(d){
-      var sig=JSON.stringify(d||{}); if(sig===sharedSig)return; sharedSig=sig; shared=d||{}; if(nb.length){stats();render();}
-      $('share-note').textContent='Stars are shared with everyone who opens this link.';
-    }).catch(function(){ $('share-note').textContent='Couldn\'t reach the shared stars just now. Your next star will try again.'; });
-  }
+  function pullShared(){ if(!SHARED)return; fetch(SHARED+PATH+'.json',{cache:'no-store'}).then(function(r){if(!r.ok)throw 0;return r.json();}).then(function(d){var sig=JSON.stringify(d||{}); if(sig===sharedSig)return; sharedSig=sig; shared=d||{}; render(); $('shareNote').textContent='Stars are shared with everyone who opens this link.';}).catch(function(){$('shareNote').textContent='Couldn\'t reach the shared stars just now.';}); }
   function setPri(id,p){
     if(myPri(id)===p)p=0;
-    if(!SHARED){ if(p)stars[id]=p; else delete stars[id]; saveStars(); render(); return; }
-    if(!myKey()){ $('share-note').textContent='Type your name first, so friends can see who starred what.'; $('myname').focus(); return; }
-    var kk=fbKey(id), url=SHARED+'/stars/'+encodeURIComponent(kk)+'/'+encodeURIComponent(myKey())+'.json', val={n:me.trim(),p:p};
-    if(!p){ if(shared[kk]){delete shared[kk][myKey()]; if(!Object.keys(shared[kk]).length)delete shared[kk];} }
-    else { shared[kk]=shared[kk]||{}; shared[kk][myKey()]=val; }
-    sharedSig=''; render();
-    fetch(url,{method:p?'PUT':'DELETE',headers:{'Content-Type':'application/json'},body:p?JSON.stringify(val):undefined})
-      .then(function(r){if(!r.ok)throw new Error(r.status);}).catch(function(){ $('share-note').textContent='That star didn\'t save. Check your connection and try again.'; }).then(pullShared);
+    if(!SHARED){ if(p)stars[id]=p; else delete stars[id]; try{localStorage.setItem('ind-rooms-stars',JSON.stringify(stars));}catch(e){} render(); return; }
+    if(!myKey()){ document.querySelector('details.more').open=true; $('shareNote').textContent='Type your name first, so friends can see who starred what.'; $('myname').focus(); return; }
+    var k=fbKey(id), val={n:me.trim(),p:p};
+    if(!p){ if(shared[k]){delete shared[k][myKey()]; if(!Object.keys(shared[k]).length)delete shared[k];} } else { shared[k]=shared[k]||{}; shared[k][myKey()]=val; }
+    sharedSig=''; render(); toast(p?('★'.repeat(p)+' '+PRI[p]):'Removed from your stars');
+    fetch(SHARED+PATH+'/'+encodeURIComponent(k)+'/'+encodeURIComponent(myKey())+'.json',{method:p?'PUT':'DELETE',headers:{'Content-Type':'application/json'},body:p?JSON.stringify(val):undefined}).then(function(r){if(!r.ok)throw 0;}).catch(function(){toast('That star didn\'t save. Try again.');}).then(pullShared);
   }
-  var $=function(id){return document.getElementById(id);};
-  var rupee=function(n){return '₹'+Number(n).toLocaleString('en-IN');};
-  var k=function(n){return '₹'+(Math.round(n/100)/10)+'k';};
-  var esc=function(s){return String(s==null?'':s).replace(/[&<>"]/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c];});};
 
-  var all=[], nb=[], other=[], shown=25, bhk=0;
-  var areaBox=$('areas');
-  AREAS.forEach(function(a){var l=document.createElement('label');l.className='chip';l.innerHTML='<input type="checkbox" id="area-'+a[0]+'" value="'+a[0]+'" checked>'+esc(a[1]);areaBox.appendChild(l);});
+  // ---- prefs ----
+  function loadPrefs(){ var s={}; try{s=JSON.parse(localStorage.getItem('ind-v3-'+TAB)||'{}')||{};}catch(e){} prefs={}; Object.keys(DEF[TAB]).forEach(function(k){prefs[k]=s[k]!=null?s[k]:JSON.parse(JSON.stringify(DEF[TAB][k]));}); }
+  function savePrefs(){ try{localStorage.setItem('ind-v3-'+TAB,JSON.stringify(prefs));}catch(e){} }
 
-  function restore(){
-    $('cap').max=TAB==='stay'?36000:32000;
-    $('who').value=prefs.who; $('cap').value=Math.min(prefs.cap,+$('cap').max); $('sort').value=prefs.sort; $('view').value=prefs.view;
-    bhk=prefs.bhk||0;
-    ['noGround','noWaterUnknown','noPhotos','noBusy','noAgent','noPremier','onlyFull'].forEach(function(id){$(id).checked=!!prefs[id];});
-    AREAS.forEach(function(a){$('area-'+a[0]).checked=!prefs.areas||prefs.areas.indexOf(a[0])>=0;});
-    document.querySelectorAll('#bhk button').forEach(function(b){b.setAttribute('aria-pressed',String(+b.dataset.v===bhk));});
+  function buildControls(){
+    $('quick').innerHTML=QUICK[TAB].map(function(q){return '<label class="chip"><input type="checkbox" data-q="'+q[0]+'"'+(prefs.q[q[0]]?' checked':'')+'>'+q[1]+'</label>';}).join('');
+    $('areas').innerHTML=AREAS.map(function(a){return '<label class="chip area"><input type="checkbox" data-a="'+a[0]+'"'+(prefs.areas.indexOf(a[0])>=0?' checked':'')+'>'+a[2]+' '+esc(a[1])+'</label>';}).join('');
+    $('sort').value=prefs.sort; $('view').value=prefs.view; $('gender').value=prefs.gender;
+    $('cap').max=TAB==='homes'?35000:60000; $('cap').value=Math.min(prefs.cap,+$('cap').max);
+    $('genderWrap').hidden=TAB!=='rooms';
+    $('howBody').innerHTML='<table>'+HOW[TAB].map(function(r){return '<tr><td>'+r[0]+'</td><td>'+r[1]+'</td><td>'+esc(r[2])+'</td></tr>';}).join('')+'</table><p class="muted" style="margin-top:8px">Rent is shown but '+(TAB==='rooms'?'not scored':'only nudges the Value part')+'. Most posts leave floor and facing blank, so ask about light before you visit.</p>';
   }
-  function readPrefs(){
-    prefs={who:$('who').value,cap:+$('cap').value,sort:$('sort').value,view:$('view').value,bhk:bhk,areas:AREAS.filter(function(a){return $('area-'+a[0]).checked;}).map(function(a){return a[0];})};
-    ['noGround','noWaterUnknown','noPhotos','noBusy','noAgent','noPremier','onlyFull'].forEach(function(id){prefs[id]=$(id).checked;});
+  function readControls(){
+    prefs.q={}; document.querySelectorAll('#quick input').forEach(function(i){if(i.checked)prefs.q[i.dataset.q]=1;});
+    prefs.areas=[].slice.call(document.querySelectorAll('#areas input')).filter(function(i){return i.checked;}).map(function(i){return i.dataset.a;});
+    prefs.sort=$('sort').value; prefs.view=$('view').value; prefs.gender=$('gender').value; prefs.cap=+$('cap').value;
     savePrefs();
   }
 
   function passes(x){
-    var p=prefs;
-    if(x.allin>p.cap)return false;
-    if(bhk&&x.bhk!==bhk)return false;
-    if(p.areas.indexOf(areaOf(x.loc))<0)return false;
-    if(OK[p.who]&&x.tenants&&OK[p.who].indexOf(x.tenants)<0)return false;
-    if(p.noGround&&x.floor===0)return false;
-    if(p.noWaterUnknown&&!x.water)return false;
-    if(p.noPhotos&&!x.photos)return false;
-    if(p.noBusy&&x.flags.some(function(f){return /busy road|main road/.test(f);}))return false;
-    if(p.noAgent&&x.postedBy==='Agent')return false;
-    if(p.noPremier&&x.premier)return false;
-    if(TAB==='stay'&&p.onlyFull&&x.furn!=='F')return false;
+    var p=prefs, q=p.q;
+    if(p.view==='mine'&&!myPri(x.id))return false;
+    if(p.view==='everyone'&&!people(x.id).length)return false;
+    if(p.view!=='all')return true;
+    if(p.areas.indexOf(x.zone)<0)return false;
+    if(x.allin&&x.allin>p.cap&&p.cap<60000)return false;
+    if(TAB==='rooms'&&p.gender==='female'&&x.gender!=='female')return false;
+    if(q.bright&&x.sub.light<15)return false;
+    if(q['new']&&(x.days==null||x.days>7))return false;
+    if(q.reply&&(!x.reach||x.reach.level!=='high'))return false;
+    if(q.veg&&x.diet&&x.diet!=='veg')return false;
+    if(q.duplex&&!x.duplex&&!x.penthouse)return false;
+    if(q.gated&&!x.gated)return false;
+    if(q['private']&&x.roomType==='SHARED_ROOM')return false;
+    if(q.photos&&!(x.photos&&x.photos.length))return false;
+    if(q.furn&&x.furn!=='F')return false;
+    if(q.bhk1&&!q.bhk2&&x.bhk!==1)return false;
+    if(q.bhk2&&!q.bhk1&&x.bhk!==2)return false;
+    if(q.upper&&!(x.floor>=1))return false;
     return true;
   }
-  function sorter(s,view){
-    if(s==='prio'&&view==='everyone')return function(a,b){return (sumPri(b.id)-sumPri(a.id))||(myPri(b.id)-myPri(a.id))||((b.score||0)-(a.score||0));};
-    if(s==='prio')return function(a,b){return (myPri(b.id)-myPri(a.id))||(sumPri(b.id)-sumPri(a.id))||((b.score||0)-(a.score||0));};
-    if(s==='rent')return function(a,b){return a.allin-b.allin||b.score-a.score;};
-    if(s==='sqft')return function(a,b){return (b.sqft||0)-(a.sqft||0);};
-    if(s==='metro')return function(a,b){return (a.metroKm==null?9:a.metroKm)-(b.metroKm==null?9:b.metroKm);};
-    if(s==='new')return function(a,b){return (a.days==null?999:a.days)-(b.days==null?999:b.days);};
-    return function(a,b){return ((b.score||0)-(a.score||0))||(a.allin-b.allin);};
+  function sorter(){
+    var s=prefs.sort, sc=function(a,b){return (b.score-a.score)||((a.allin||1e6)-(b.allin||1e6));};
+    if(s==='new')return function(a,b){return ((a.days==null?999:a.days)-(b.days==null?999:b.days))||sc(a,b);};
+    if(s==='light')return function(a,b){return (b.sub.light-a.sub.light)||sc(a,b);};
+    if(s==='rent')return function(a,b){return ((a.allin||1e6)-(b.allin||1e6))||sc(a,b);};
+    if(s==='prio')return function(a,b){return (myPri(b.id)-myPri(a.id))||(sumPri(b.id)-sumPri(a.id))||sc(a,b);};
+    return sc;
   }
-  function flagClass(f){if(/^owner listing|^power backup|^fully furnished/.test(f))return 'flag ok';return /busy road|ground floor|over|borewell|deposit (7|8|9|1\d)|scam|stale|contradicts|posted 3|single room|sale text|looks wrong|not stated$/.test(f)&&!/^water not stated$|^deposit not stated$/.test(f)?'flag bad':'flag';}
 
-  function starGroup(id){
-    var mp=myPri(id);
-    return '<div class="stars" role="group" aria-label="Your priority for this home">'+[1,2,3].map(function(p){
-      return '<button type="button" class="'+(p<=mp?'on':'')+'" data-id="'+esc(id)+'" data-p="'+p+'" aria-pressed="'+(p===mp)+'" title="'+PRI[p]+'" aria-label="'+PRI[p]+'">'+(p<=mp?'★':'☆')+'</button>';}).join('')+'</div>';
+  // ---- pieces ----
+  function photoBlock(x){
+    if(x.photos&&x.photos.length) return '<div class="ph"><img loading="lazy" src="'+esc(x.photos[0])+'" alt="Photo of this listing" data-g="'+esc(x.id)+'" onerror="phErr(this)">'+(x.photos.length>1?'<span class="cnt">📷 '+x.photos.length+'</span>':'')+ribbons(x)+'</div>';
+    return '<div class="ph none '+esc(x.zone)+'"><div><span class="emo">'+(TAB==='rooms'?'🛏️':'🏠')+'</span>No photos here.<br>Ask the '+(x.src==='Facebook'?'poster':'owner')+' for some.</div>'+ribbons(x)+'</div>';
   }
-  function whoLine(id){
-    var ppl=people(id); if(!ppl.length)return '';
-    return '<div class="who">'+ppl.map(function(e){return (SHARED?esc(e.mine?'You':e.n)+' ':'')+'★★★'.slice(0,e.p)+' '+PRI[e.p].toLowerCase();}).join(' · ')+'</div>';
-  }
-  function card(x,i,rankAll){
-    var sub=x.sub||{}; var parts=TAB==='stay'?STAY_PARTS:ALL_PARTS;
-    var bar=parts.map(function(p){return '<i style="width:'+(sub[p[0]]||0)+'%;background:var('+p[1]+')" title="'+p[0]+' '+(sub[p[0]]||0)+'"></i>';}).join('');
-    var fl=x.floor===0?'Ground floor':x.floor==null?'Floor not stated':'Floor '+x.floor+(x.tf?' of '+x.tf:'');
-    var facts=[
-      '<span><b>'+(x.dep?k(x.dep):'—')+'</b> deposit'+(x.depM?' ('+x.depM+' mo)':'')+'</span>',
-      x.sqft?'<span><b class="num">'+x.sqft+'</b> sq ft</span>':'',
-      '<span>'+esc(fl)+'</span>',
-      x.facing&&FACE[x.facing]?'<span>Faces '+FACE[x.facing]+'</span>':'',
-      '<span>'+esc(WATER[x.water]||(x.waterNote?'Water 24 hrs (source not stated)':'Water not stated'))+'</span>',
-      '<span>'+esc(FURN[x.furn]||'')+'</span>',
-      '<span>'+esc(BT[x.btype]||'')+'</span>',
-      x.tenants?'<span>'+esc(TEN[x.tenants]||x.tenants)+'</span>':'',
-      x.age!=null?'<span>'+x.age+' yr old</span>':'',
-      x.photos!=null?'<span>'+x.photos+' photos</span>':''
-    ].filter(Boolean).join('');
-    var when=[]; if(x.days!=null)when.push(x.days===0?'Listed today':'Listed '+x.days+' d ago'); if(x.availIn!=null)when.push(x.availIn<=0?'available now':'available in '+x.availIn+' d');
-    var map=x.lat?'<a class="btn" href="https://www.google.com/maps/search/?api=1&query='+x.lat+','+x.lon+'" target="_blank" rel="noopener">Map pin</a>':'<span class="note">No exact pin</span>';
-    var flags=x.flags.map(function(f){return '<span class="'+flagClass(f)+'">'+esc(f)+'</span>';}).join('');
-    var metro=x.metroKm!=null?' · '+x.metroKm+' km to metro':'';
-    var maint=x.allin>x.rent?' (rent '+k(x.rent)+' + maintenance)':'';
-    var price=x.allin?rupee(x.allin)+' all-in'+maint:'rent not stated';
-    var srcTag=x.src!=='NoBroker'?'<span class="flag ok">'+esc(x.src)+(x.postedBy?' · '+esc(x.postedBy):'')+'</span> ':'';
-    var street=x.street&&x.street!==x.loc?' · '+esc(x.street):'';
-    return '<article class="card'+(rankAll<=10&&prefs.sort==='score'?' top':'')+'">'+
-      '<div class="rank"><span class="sc num">'+(x.score!=null?x.score:'–')+'</span><span class="of">'+(x.score!=null?'/100':'not scored')+'</span>'+(x.score!=null?'<span class="no">#'+(i+1)+'</span>':'')+'</div>'+
-      '<div class="body">'+
-        '<div class="titlerow"><div><div class="title">'+x.bhk+'BHK · '+esc(price)+(x.premier?' <span class="prem">Premier</span>':'')+'</div>'+
-        '<div class="where">'+srcTag+esc(x.loc)+street+(x.society?' · '+esc(x.society):'')+esc(metro)+'</div></div>'+
-        starGroup(x.id)+'</div>'+
+  function ribbons(x){ return (x.duplex?'<span class="ribbon">Duplex</span>':x.penthouse?'<span class="ribbon">Penthouse</span>':'')+(x.days!=null&&x.days<=3?'<span class="ribbon new">New</span>':''); }
+  function ring(s){ var c=2*Math.PI*23, off=c*(1-s/100), col=s>=65?'var(--teal)':s>=50?'var(--sun)':'var(--coral)';
+    return '<div class="ring" title="Match score '+s+' of 100"><svg width="56" height="56"><circle cx="28" cy="28" r="23" fill="none" stroke="var(--sunk)" stroke-width="6"/><circle cx="28" cy="28" r="23" fill="none" stroke="'+col+'" stroke-width="6" stroke-linecap="round" stroke-dasharray="'+c.toFixed(1)+'" stroke-dashoffset="'+off.toFixed(1)+'"/></svg><span class="num">'+s+'</span></div>'; }
+  function sunMeter(l){ var n=Math.max(0,Math.min(5,Math.round(l/5))); var s=''; for(var i=0;i<5;i++)s+=i<n?'☀️':'<span class="off">☀️</span>'; return '<span class="sunm" title="Light + air '+l+' of 25" aria-label="Light and air '+n+' of 5">'+s+'</span>'; }
+  function reachPill(r){ if(!r)return ''; var t={high:'💬 Likely to reply',medium:'💬 Might reply',low:'🤐 May not reply'}[r.level]; return '<span class="reach '+r.level+'" title="'+esc(r.why)+'">'+t+'</span>'; }
+  function tagClass(f){ if(/^duplex|^penthouse|^sunlight|^ventilation|^open view|^top floor|^faces|^balcony|^gated|^fully furnished|^vegetarian|^eggs OK|^women welcome/.test(f))return 'tag ok'; if(/ground floor|may be taken|not clear|shared room|scam|token|broker|any gender|gender not stated|non-veg|deposit \d|move-in date passed|passed/i.test(f))return 'tag bad'; return 'tag'; }
+  function starGroup(id){ var mp=myPri(id); return '<div class="stars" role="group" aria-label="Star this listing">'+[1,2,3].map(function(p){return '<button type="button" class="'+(p<=mp?'on':'')+'" data-star="'+esc(id)+'" data-p="'+p+'" aria-pressed="'+(p===mp)+'" title="'+PRI[p]+'">'+(p<=mp?'★':'☆')+'</button>';}).join('')+'</div>'; }
+  function whoLine(id){ var ppl=people(id); if(!ppl.length)return ''; return '<div class="who">'+ppl.map(function(e){return (SHARED?esc(e.mine?'You':e.n)+' ':'')+'★★★'.slice(0,e.p)+' '+PRI[e.p].toLowerCase();}).join(' · ')+'</div>'; }
+
+  function card(x,i){
+    var bar=PARTS[TAB].map(function(p){return '<i style="width:'+(x.sub[p[0]]||0)+'%;background:'+p[1]+'" title="'+p[2]+' '+(x.sub[p[0]]||0)+'/'+p[3]+'"></i>';}).join('');
+    var fl=x.floor===0?'Ground floor':x.floor==null?'':'Floor '+x.floor+(x.tf?' of '+x.tf:'');
+    var facts=[x.bhk?(TAB==='rooms'?'Room in a '+x.bhk+'BHK':x.bhk+'BHK'):'', x.sqft?x.sqft+' sq ft':'', fl, x.facing?'Faces '+x.facing.toLowerCase():'', FURN[x.furn]||'', x.dep?kk(x.dep)+' deposit':'', WATER[x.water]||'', TAB==='rooms'&&x.roomType==='SHARED_ROOM'?'Shared room':''].concat((x.extra||[]).filter(function(e){return !/^Room in a/.test(e)&&!/sq ft$/.test(e);})).filter(Boolean).map(function(f){return '<span>'+esc(f)+'</span>';}).join('');
+    var tags=(x.flags||[]).map(function(f){return '<span class="'+tagClass(f)+'">'+esc(f)+'</span>';}).join('');
+    var when=x.days==null?'Post date hidden':x.days===0?'Posted today':x.days===1?'Posted yesterday':'Posted '+x.days+' days ago';
+    var place=(x.society&&x.place&&x.place.toLowerCase().indexOf(x.society.toLowerCase())>=0)?x.place:[x.society,x.place].filter(function(s,j,a){return s&&a.indexOf(s)===j;}).join(' · ');
+    var price=x.allin?rupee(x.allin)+'<small> /month'+(x.allin>x.rent?' incl. maintenance':'')+'</small>':'<small>Rent not stated</small>';
+    var desc=(x.desc||'').trim();
+    return '<article class="card" id="c-'+esc(x.id)+'">'+photoBlock(x)+
+      '<div class="cbody">'+
+        '<div class="top"><div><div class="price num">'+price+'</div><div class="where">'+AREA_EMO[x.zone]+' <b>'+esc(x.loc)+'</b>'+(place?' · '+esc(place):'')+'</div></div>'+ring(x.score)+'</div>'+
+        '<div class="bar6" aria-hidden="true">'+bar+'</div>'+
+        '<div class="meters">'+sunMeter(x.sub.light)+reachPill(x.reach)+'<span class="when">'+esc(when)+' · '+esc(x.src)+'</span></div>'+
         whoLine(x.id)+
-        (x.score!=null?'<div class="bar" aria-hidden="true">'+bar+'</div>':'')+
-        '<div class="facts">'+facts+'</div>'+
-        (flags?'<div class="flags">'+flags+'</div>':'')+
-        '<div class="links"><a class="btn primary" href="'+esc(x.url)+'" target="_blank" rel="noopener">Open on '+esc(x.src)+'</a>'+map+'<span class="note">'+esc(when.join(', '))+(x.code?' · '+esc(x.code):'')+'</span></div>'+
+        (facts?'<div class="facts">'+facts+'</div>':'')+
+        (tags?'<div class="tags">'+tags+'</div>':'')+
+        (desc?'<div class="desc">'+esc(desc)+'</div>'+(desc.length>200?'<button class="more-t" type="button">Read more</button>':''):'')+
+        '<div class="acts"><a class="btn hot" href="'+esc(x.url)+'" target="_blank" rel="noopener">Open on '+esc(x.src)+' ↗</a>'+
+          (x.lat?'<a class="btn" href="https://www.google.com/maps/search/?api=1&query='+x.lat+','+x.lon+'" target="_blank" rel="noopener">📍 Map</a>':'')+
+          starGroup(x.id)+'</div>'+
       '</div></article>';
   }
+  function pickCard(x,i,pk){
+    var ph=x.photos&&x.photos.length?'<div class="ph"><img loading="lazy" src="'+esc(x.photos[0])+'" alt="" onerror="this.remove()"><span class="rankbadge">'+(i+1)+'</span>'+ribbons(x)+'</div>':'<div class="ph none '+esc(x.zone)+'"><div><span class="emo">'+(TAB==='rooms'?'🛏️':'🏠')+'</span></div><span class="rankbadge">'+(i+1)+'</span>'+ribbons(x)+'</div>';
+    return '<button class="pick" type="button" data-go="'+esc(x.id)+'">'+ph+'<div class="body"><div class="price num">'+(x.allin?rupee(x.allin):'Rent not stated')+' <span class="muted" style="font-family:var(--body);font-size:.8rem;font-weight:500">'+esc(x.loc)+'</span></div>'+
+      '<div class="why"><b>Chooser:</b> '+esc(pk.why)+'</div>'+(pk.caveat?'<div class="cav"><b>Reviewer:</b> '+esc(pk.caveat)+'</div>':'')+'</div></button>';
+  }
 
+  function list(){ return D[TAB]||[]; }
   function render(){
-    readPrefs(); $('capv').textContent=rupee(prefs.cap);
-    var view=prefs.view||'all', rows;
-    if(view==='all'){
-      rows=nb.filter(passes).sort(sorter(prefs.sort==='prio'?'score':prefs.sort,view));
-      $('count').textContent=rows.length+' of '+nb.length+' listings match';
-    } else {
-      // Shortlists show every starred home, whatever the filters say.
-      var seen={}, pool=[];
-      all.concat(TAB==='stay'?DS.all.all:DS.stay.all).forEach(function(x){if(!seen[x.id]){seen[x.id]=1;pool.push(x);}});
-      rows=pool.filter(function(x){return view==='mine'?myPri(x.id)>0:people(x.id).length>0;}).sort(sorter(prefs.sort,view));
-      $('count').textContent=rows.length+(view==='mine'?' homes on your shortlist':' homes on anyone\'s shortlist');
-    }
-    var rankMap={}; nb.slice().sort(function(a,b){return b.score-a.score;}).forEach(function(x,i){rankMap[x.id]=i+1;});
-    var list=$('list');
-    if(!rows.length){list.innerHTML='<div class="empty">'+(view==='all'?'Nothing matches these filters. Try raising the rent cap or showing ground-floor homes.':(view==='mine'?'You haven\'t starred anything yet.':'Nobody has starred anything yet.')+' Tap ☆ on a home to shortlist it: one star for a backup, three for a must-see.')+'</div>';$('more').hidden=true;return;}
-    list.innerHTML=rows.slice(0,shown).map(function(x,i){return card(x,i,rankMap[x.id]);}).join('');
-    $('more').hidden=rows.length<=shown; $('more').textContent='Show '+Math.min(25,rows.length-shown)+' more';
+    if(!D.rooms)return;
+    readControls();
+    $('capv').textContent=prefs.cap>=60000?'no limit':rupee(prefs.cap);
+    var rows=list().filter(passes).sort(sorter());
+    $('count').textContent=rows.length+(TAB==='rooms'?' rooms':' homes');
+    if(!rows.length){ $('list').innerHTML='<div class="empty">'+(prefs.view==='all'?'Nothing matches. Try switching off a chip or adding an area. 🌤️':'No stars yet. Tap ☆ on a listing to shortlist it.')+'</div>'; $('moreBtn').hidden=true; return; }
+    $('list').innerHTML=rows.slice(0,shown).map(card).join('');
+    $('moreBtn').hidden=rows.length<=shown; $('moreBtn').textContent='Show '+Math.min(20,rows.length-shown)+' more';
+    window.__rows=rows;
   }
-  function stats(){
-    if(TAB==='stay'){
-      var by2={}; nb.forEach(function(x){by2[x.src]=(by2[x.src]||0)+1;});
-      var s2=[[nb.length,'good furnished homes ranked ('+Object.keys(by2).map(function(k){return by2[k]+' '+k;}).join(', ')+')'],
-        [nb.filter(function(x){return x.furn==='F';}).length,'fully furnished'],
-        [nb.filter(function(x){return x.postedBy==='Owner';}).length,'from owners (no brokerage)'],
-        [nb.filter(function(x){return x.allin<=30000;}).length,'at ₹30k or less all-in'],
-        [nb.filter(function(x){return x.metroKm!=null&&x.metroKm<=1;}).length,'within 1 km of a metro (exact pin)']];
-      $('stats').innerHTML=s2.map(function(a){return '<div class="stat"><b class="num">'+a[0]+'</b><span>'+a[1]+'</span></div>';}).join('');
-      return;
-    }
-    var c25=nb.filter(function(x){return x.allin<=25000;}).length;
-    var upper=nb.filter(function(x){return x.floor>=1&&x.water;}).length;
-    var bach=nb.filter(function(x){return ['ANYONE','BACHELOR','BACHELOR_MALE','BACHELOR_FEMALE'].indexOf(x.tenants)>=0;}).length;
-    var by={}; nb.forEach(function(x){by[x.src]=(by[x.src]||0)+1;});
-    var agents=nb.filter(function(x){return x.postedBy==='Agent';}).length;
-    var s=[[nb.length,'listings ranked ('+Object.keys(by).map(function(k){return by[k]+' '+k;}).join(', ')+')'],[agents,'posted by brokers (fee usually one month\'s rent)'],[nb.filter(function(x){return x.premier;}).length,'Premier homes at ₹30–32k'],[c25,'at ₹25k or less all-in'],[upper,'above ground with water source stated'],[bach,'open to bachelors']];
-    $('stats').innerHTML=s.map(function(a){return '<div class="stat"><b class="num">'+a[0]+'</b><span>'+a[1]+'</span></div>';}).join('');
+  function renderPicks(){
+    var pk=(D.picks||{})[TAB]||[], byId={}; list().forEach(function(x){byId[x.id]=x;});
+    var items=pk.filter(function(p){return byId[p.id];});
+    $('picks').hidden=!items.length; if(!items.length)return;
+    $('strip').innerHTML=items.map(function(p,i){return pickCard(byId[p.id],i,p);}).join('');
   }
-  function renderOthers(){
-    $('others-sec').hidden=!other.length; if(!other.length)return;
-    other.sort(function(a,b){return (b.score||0)-(a.score||0);});
-    $('others').innerHTML=other.map(function(x,i){return card(x,i,999);}).join('');
-  }
-
-  $('more').addEventListener('click',function(){shown+=25;render();});
-  ['who','cap','sort','noGround','noWaterUnknown','noPhotos','noBusy','noAgent','noPremier','onlyFull'].forEach(function(id){$(id).addEventListener(id==='cap'?'input':'change',function(){shown=25;render();});});
-  $('view').addEventListener('change',function(){
-    var v=$('view').value, s=$('sort');
-    if(v!=='all'&&s.value==='score')s.value='prio';
-    if(v==='all'&&s.value==='prio')s.value='score';
-    shown=25;render();
-  });
-  areaBox.addEventListener('change',function(){shown=25;render();});
-  document.querySelectorAll('#bhk button').forEach(function(b){b.addEventListener('click',function(){bhk=+b.dataset.v;document.querySelectorAll('#bhk button').forEach(function(o){o.setAttribute('aria-pressed',String(o===b));});shown=25;render();});});
-  document.addEventListener('click',function(e){var b=e.target.closest('.stars button');if(!b)return;setPri(b.dataset.id,+b.dataset.p);});
-  $('myname').value=me;
-  $('myname').addEventListener('input',function(){me=$('myname').value;try{localStorage.setItem('shortlist-name',me);}catch(e){} if(SHARED)render();});
-  if(!SHARED)$('myname').closest('.ctl').hidden=true;
-
-  var ALL_PARTS=[['loc','--s-loc'],['light','--s-light'],['water','--s-water'],['cost','--s-cost'],['qual','--s-qual'],['trust','--s-trust']];
-  var STAY_PARTS=[['area','--s-loc'],['light','--s-light'],['furn','--s-cost'],['water','--s-water'],['bldg','--s-qual'],['terms','--s-trust'],['rent','--s-rent']];
-  var CHROME={
-    all:{lead:$('lead').textContent, legend:[['--s-loc','Area + walk 30'],['--s-light','Light + air 25'],['--s-water','Water 15'],['--s-cost','Value 15'],['--s-qual','Building 5'],['--s-trust','Terms + listing 10']], prem:'Premier (₹30–32k)',
-      note:$('others-note').textContent},
-    stay:{lead:'Good semi- and fully furnished 1BHK and 2BHK homes up to ₹36k all-in in and around Indiranagar, including JB Nagar, HAL 3rd Stage, Kodihalli and the Rustam Bagh side. Ranked for a stay of a few months: safe, walkable streets first, then light and air, furnishing, water and the building. Rent counts least; equal scores are ordered cheapest first. Ground-floor and unfurnished homes are left out.',
-      legend:[['--s-loc','Area + walk 35'],['--s-light','Light + air 20'],['--s-cost','Furnishing 15'],['--s-water','Water 10'],['--s-qual','Building 10'],['--s-trust','Terms 5'],['--s-rent','Rent 5']], prem:'Above ₹30k',
-      note:'These furnished listings showed warning signs: fully furnished Indiranagar flats at ₹15k with a ₹30k deposit, posted by several different "owners" for the same buildings. It\'s the same pattern as the scam posts on MagicBricks. Never pay a token or "visit fee" before you\'ve seen the flat and checked the owner\'s property tax receipt.'}};
-  function chrome(){
-    var c=CHROME[TAB];
-    $('lead').textContent=c.lead; $('prem-label').textContent=c.prem; $('others-note').textContent=c.note;
-    $('legend').innerHTML=c.legend.map(function(l){return '<span><i style="background:var('+l[0]+')"></i>'+esc(l[1])+'</span>';}).join('');
-    $('onlyFull-chip').hidden=TAB!=='stay'; $('score-all').hidden=TAB==='stay'; $('score-stay').hidden=TAB!=='stay'; $('foot-stay').hidden=TAB!=='stay';
-    document.querySelectorAll('.tabs button').forEach(function(b){b.setAttribute('aria-selected',String(b.dataset.tab===TAB));});
+  function heroStats(){
+    var r=D.rooms, h=D.homes, c=function(a,f){return a.filter(f).length;};
+    $('c-rooms').textContent=c(r,function(x){return x.gender==='female';}); $('c-homes').textContent=h.length;
+    $('heroStats').innerHTML=[[c(r,function(x){return x.days!=null&&x.days<=7;})+c(h,function(x){return x.days!=null&&x.days<=7;}),'🆕 new this week'],[c(r.concat(h),function(x){return x.sub.light>=15;}),'☀️ bright & airy'],[c(r.concat(h),function(x){return x.duplex||x.penthouse;}),'🪜 duplex or penthouse'],[c(r,function(x){return x.reach&&x.reach.level==='high';}),'💬 rooms likely to reply']].map(function(s){return '<span class="pill"><b class="num">'+s[0]+'</b> '+s[1]+'</span>';}).join('');
   }
   function setTab(t){
-    if(t===TAB&&all.length)return;
-    if(all.length)readPrefs();
-    TAB=t; all=DS[t].all; nb=DS[t].nb; other=DS[t].other;
-    loadPrefs(); restore(); chrome(); shown=25; stats(); render(); renderOthers();
-    try{ if(t==='stay'){ if(location.hash!=='#furnished')location.hash='furnished'; } else if(location.hash==='#furnished'){ history.replaceState(null,'',location.pathname+location.search); } }catch(e){}
+    if(D.rooms&&TAB===t&&$('list').children.length&&!$('list').querySelector('.empty'))return;
+    TAB=t; loadPrefs(); buildControls(); shown=20;
+    document.querySelectorAll('.tabs button').forEach(function(b){b.setAttribute('aria-selected',String(b.dataset.tab===t));});
+    try{ if(t==='homes'){ if(location.hash!=='#homes')history.replaceState(null,'','#homes'); } else if(location.hash){ history.replaceState(null,'',location.pathname+location.search); } }catch(e){}
+    renderPicks(); render();
   }
-  document.querySelectorAll('.tabs button').forEach(function(b){b.addEventListener('click',function(){setTab(b.dataset.tab);});});
-  window.addEventListener('hashchange',function(){if(all.length)setTab(location.hash==='#furnished'?'stay':'all');});
+  function goTo(id){
+    var x=list().filter(function(y){return y.id===id;})[0]; if(!x)return;
+    var rows=window.__rows||[], idx=rows.indexOf(x);
+    if(idx<0){ prefs.view='all'; prefs.areas=AREAS.map(function(a){return a[0];}); prefs.q={}; prefs.gender='all'; prefs.cap=+$('cap').max; savePrefs(); buildControls(); render(); rows=window.__rows; idx=rows.indexOf(x); }
+    if(idx>=shown){shown=idx+5; render();}
+    var el=document.getElementById('c-'+id); if(!el)return;
+    el.scrollIntoView({behavior:'smooth',block:'center'}); el.classList.remove('flash'); void el.offsetWidth; el.classList.add('flash');
+  }
 
-  restore();
-  fetch('listings.json').then(function(r){return r.json();}).then(function(d){
-    function split(list){return {all:list,nb:list.filter(function(x){return x.score!=null;}),other:list.filter(function(x){return x.score==null;})};}
-    DS.all=split(d.items); DS.stay=split(d.stays||[]);
-    setTab(location.hash==='#furnished'?'stay':'all');
+  // ---- lightbox ----
+  var lbPhotos=[], lbI=0;
+  function lbShow(){ $('lbImg').src=lbPhotos[lbI]; $('lbCap').textContent=(lbI+1)+' / '+lbPhotos.length; $('lbP').hidden=$('lbN').hidden=lbPhotos.length<2; }
+  function lbOpen(id){ var x=list().filter(function(y){return y.id===id;})[0]; if(!x||!x.photos||!x.photos.length)return; lbPhotos=x.photos; lbI=0; lbShow(); $('lb').classList.add('on'); $('lbX').focus(); }
+  function lbClose(){ $('lb').classList.remove('on'); }
+  $('lbX').onclick=lbClose; $('lbP').onclick=function(){lbI=(lbI+lbPhotos.length-1)%lbPhotos.length;lbShow();}; $('lbN').onclick=function(){lbI=(lbI+1)%lbPhotos.length;lbShow();};
+  $('lb').addEventListener('click',function(e){if(e.target===$('lb'))lbClose();});
+  document.addEventListener('keydown',function(e){ if(!$('lb').classList.contains('on'))return; if(e.key==='Escape')lbClose(); if(e.key==='ArrowRight')$('lbN').click(); if(e.key==='ArrowLeft')$('lbP').click(); });
+
+  var tt; function toast(m){ $('toast').textContent=m; $('toast').classList.add('on'); clearTimeout(tt); tt=setTimeout(function(){$('toast').classList.remove('on');},1800); }
+
+  // ---- events ----
+  document.querySelectorAll('.tabs button').forEach(function(b){b.addEventListener('click',function(){setTab(b.dataset.tab);});});
+  ['quick','areas'].forEach(function(id){$(id).addEventListener('change',function(){shown=20;render();});});
+  ['sort','view','gender'].forEach(function(id){$(id).addEventListener('change',function(){shown=20;render();});});
+  $('cap').addEventListener('input',function(){shown=20;render();});
+  $('moreBtn').onclick=function(){shown+=20;render();};
+  $('surprise').onclick=function(){ var rows=window.__rows||[]; if(!rows.length)return; var top=rows.slice(0,Math.min(25,rows.length)); var x=top[Math.floor(Math.random()*top.length)]; toast('🎲 How about this one?'); goTo(x.id); };
+  document.addEventListener('click',function(e){
+    var s=e.target.closest('[data-star]'); if(s){setPri(s.dataset.star,+s.dataset.p);return;}
+    var g=e.target.closest('img[data-g]'); if(g){lbOpen(g.dataset.g);return;}
+    var m=e.target.closest('.more-t'); if(m){var d=m.previousElementSibling; var o=d.classList.toggle('open'); m.textContent=o?'Show less':'Read more'; return;}
+    var p=e.target.closest('[data-go]'); if(p){goTo(p.dataset.go);return;}
+  });
+  $('myname').value=me;
+  $('myname').addEventListener('input',function(){me=$('myname').value; try{localStorage.setItem('shortlist-name',me);}catch(e){} if(SHARED)render();});
+  if(!SHARED){$('nameWrap').hidden=true;}
+  window.addEventListener('hashchange',function(){setTab(location.hash==='#homes'?'homes':'rooms');});
+
+  fetch('listings.json',{cache:'no-cache'}).then(function(r){return r.json();}).then(function(d){
+    D=d; D.rooms=d.rooms||[]; D.homes=d.homes||[];
+    var dt=new Date(d.snapshot+'T00:00:00');
+    $('foot').textContent='Updated '+dt.toLocaleDateString('en-IN',{day:'numeric',month:'short',year:'numeric'})+'. Rooms: NoBroker flatmate listings for women, Facebook group posts, HousingBangalore, Telegram and Dwello. Homes: NoBroker and Housing.com 1BHK/2BHK flats up to ₹35k all-in that accept a single woman. Listings change daily.';
+    heroStats(); TAB=''; setTab(location.hash==='#homes'?'homes':'rooms');
     if(SHARED){pullShared(); setInterval(pullShared,15000); document.addEventListener('visibilitychange',function(){if(!document.hidden)pullShared();});}
-  }).catch(function(){ $('list').innerHTML='<div class="empty">The listing data didn\'t load. Reload the page to try again.</div>'; });
+  }).catch(function(){ $('list').innerHTML='<div class="empty">The listings didn\'t load. Reload to try again.</div>'; });
 })();
 </script>
 
